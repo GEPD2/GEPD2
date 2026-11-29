@@ -212,7 +212,7 @@ Credential Exposure Ops     : breach database monitoring and hash analysis
 ## RESEARCH
 
 ```
-[ IN PROGRESS ]  CRYSTALS-Kyber: Bridging Theory and Practice in PQ Key Encapsulation
+[ DEPLOYED ]     CRYSTALS-Kyber: Bridging Theory and Practice in PQ Key Encapsulation
                  Dependency-free C implementation checked against FIPS 203 vectors
                  and notebooks. Manuscript, in preparation
                  Teaching platform built and deployed: 7 levels incl. an ESP32 lab,
