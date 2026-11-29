@@ -33,8 +33,9 @@ class SecurityResearcher:
             "research"  : "Post-Quantum Cryptography and quantum-resistant cryptographic systems",
             "offensive" : ["Web & network pentesting (labs, CTFs)", "Exploit development (labs)", "Wireless security (labs)"],
             "defensive" : ["Digital forensics (building)", "Network protocol analysis"],
-            "platform"  : "AGENTS-HQ: local-first AI intelligence platform (local LLM inference, no cloud AI)",
-            "thesis"    : "BSc thesis (starting): security of an ICS digital twin"
+            "platform"  : "AGENTS-HQ: local-first AI intelligence platform (any local Ollama model, no cloud AI)",
+            "homelab"   : "Tailnet-only home server: SIEM (Grafana, Loki, Vector), Suricata IDS, WAF-fronted services",
+            "thesis"    : "BSc thesis (in progress): Automation of Attacks on Industrial Control Systems (ICS) and their Detection with a SIEM"
         }
 
     def opsec_stack(self):
@@ -60,8 +61,9 @@ class SecurityResearcher:
 Local-first AI intelligence platform with 10 agents. LLM inference runs locally through Ollama, with no cloud AI or telemetry; collection modules query external sources (Shodan, Censys, VirusTotal, Tor) by design.
 
 **Stack:** Python · FastAPI · MySQL · n8n · Ollama · Docker · Tor  
-**Model:** qwen2.5:14b  
+**Model:** any local Ollama model, selectable in the panel (currently Qwen3-30B, IQ3)  
 **Agents:** OSINT Collector · Task Recon · RAG KB · Orchestrator · Red Team · Ghidra RE · Crypto Analysis · News Intel · Market Intel · Dark Web Monitor  
+**Highlights:** evidence chain per dark web capture (SHA-256, RFC 3161 timestamps, chain-of-custody log) · offline MITRE ATT&CK mapping of findings · code-side grounding checks on LLM reports · replay and scorecard over stored runs · hardened panel (login, CSP, webhook token, loopback only) · privacy policy derived from the code  
 **Status:** `ACTIVE BUILD`
 
 </td>
@@ -124,13 +126,69 @@ Automation scripts for CTFs and labs, from reconnaissance through privilege esca
 </td>
 <td width="50%">
 
-**[Satellite Simulator](https://github.com/GEPD2/satellite_simulation)**
+**[SATCOM-SR](https://github.com/GEPD2/satellite_simulation)**
 
-Orbital mechanics simulation with data transmission protocols.
+Authenticated, post-quantum, reliable transport between a simulated satellite and a ground station over real UDP sockets.
 
-**Stack:** Python  
-**Features:** Orbital calculations · Communication protocols · Telemetry  
+**Stack:** Python · ML-KEM · AEAD  
+**Features:** Physics-driven link model · Adversary with 15 attacks · Blue-team detectors (MITM, jamming) · ~1300 tests, mypy strict, gitleaks  
+**Context:** Research and education simulator, not reviewed for operational use  
 **Status:** `COMPLETE`
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+**reconchain**
+
+Interactive engagement framework that drives external tools from one dashboard, from recon to reporting.
+
+**Stack:** C++20 · FTXUI  
+**Features:** nmap / nuclei / searchsploit orchestration · Output parsing · CVE mapping  
+**Context:** Isolated VirtualBox lab with target VMs  
+**Status:** `IN DEVELOPMENT` (repo not public yet)
+
+</td>
+<td width="50%">
+
+**[NetSentinel](https://github.com/GEPD2/network_analyser)**
+
+Network traffic analyser with live capture, anomaly detection and a validated packet crafter.
+
+**Stack:** Python · Scapy · Kivy · Pandas  
+**Features:** Port scan / SYN flood / blacklist rules · Flow statistics · Streaming pcap reader · Input validation at the controller layer  
+**Status:** `IN DEVELOPMENT`
+
+</td>
+</tr>
+</table>
+
+### Networks & Embedded
+
+<table>
+<tr>
+<td width="50%">
+
+**[Off-Grid Mesh](https://github.com/GEPD2/off-grid-network)**
+
+Encrypted LoRa mesh for text messaging with no internet, mobile network or server.
+
+**Stack:** Python · Kivy · Meshtastic · ESP32 (TTGO LoRa32)  
+**Features:** 868 MHz, AES-256 channel · Desktop app and web dashboard with CLI parity · Measurement logger  
+**Context:** Ionian University; basis of the PQC-over-LoRa research below  
+**Status:** `IN DEVELOPMENT` (1 node built, multi-hop not yet measured)
+
+</td>
+<td width="50%">
+
+**Home Lab Server**
+
+Tailnet-only home server used for monitoring and for hosting the Kyber platform.
+
+**Stack:** Void Linux · Docker · Caddy · Tailscale  
+**Features:** SIEM (Grafana, Loki, Vector) · Suricata IDS · nftables, no LAN/internet listeners · Weekly CVE checks  
+**Status:** `OPERATIONAL`
 
 </td>
 </tr>
@@ -141,11 +199,12 @@ Orbital mechanics simulation with data transmission protocols.
 ## THREAT INTELLIGENCE WORK
 
 ```
-IOC Extraction Pipelines    — automated extraction of IPs, hashes, domains, CVEs
-Dark Web Collection         — passive .onion surface monitoring, paste site analysis
-Threat Actor Profiling      — actor profiles and infrastructure correlation
-RAG-Augmented Analysis      — LLM-assisted CTI via local MySQL KB + qwen2.5
-Credential Exposure Ops     — breach database monitoring and hash analysis
+IOC Extraction Pipelines    : automated extraction of IPs, hashes, domains, CVEs
+Dark Web Collection         : passive .onion surface monitoring, ransomware leak site tracking
+Threat Actor Profiling      : actor profiles and infrastructure correlation
+RAG-Augmented Analysis      : LLM-assisted CTI via local MySQL KB + local LLM
+Evidence Integrity          : SHA-256, RFC 3161 timestamps, chain of custody per capture
+Credential Exposure Ops     : breach database monitoring and hash analysis
 ```
 
 ---
@@ -154,8 +213,18 @@ Credential Exposure Ops     — breach database monitoring and hash analysis
 
 ```
 [ IN PROGRESS ]  CRYSTALS-Kyber: Bridging Theory and Practice in PQ Key Encapsulation
-                 Dependency-free C implementation checked against FIPS 203 vectors,
-                 teaching platform and notebooks. Manuscript, in preparation
+                 Dependency-free C implementation checked against FIPS 203 vectors
+                 and notebooks. Manuscript, in preparation
+                 Teaching platform built and deployed: 7 levels incl. an ESP32 lab,
+                 server-side answers, WAF + CSP + host firewall, HTTPS only
+
+[ IN PROGRESS ]  Cross-layer error correction for PQC key establishment over a LoRa mesh
+                 ML-KEM decryption failures and channel FEC across fragments,
+                 simulated dataset calibrated by real nodes
+
+[ IN PROGRESS ]  BSc thesis: Automation of Attacks on Industrial Control Systems (ICS)
+                 and their Detection with a SIEM
+                 Isolated testbed, Modbus and OPC UA
 
 [ IN PROGRESS ]  Autonomous CTI Platform (AGENTS-HQ)
                  Local AI agent stack for threat intelligence automation
@@ -166,10 +235,9 @@ Credential Exposure Ops     — breach database monitoring and hash analysis
 
 [ PLANNED ]      Vulnerability Research & Responsible Disclosure
                  Start bug bounty on HackerOne, Bugcrowd, YesWeHack, Intigriti
-
-[ PLANNED ]      Evidence integrity for AGENTS-HQ
-                 SHA-256, RFC 3161 timestamps and a chain-of-custody log per capture
 ```
+
+Kyber platform source: [GEPD2/kyber-platform](https://github.com/GEPD2/kyber-platform)
 
 ---
 
@@ -262,7 +330,9 @@ Research:
   - Basic reverse engineering with Ghidra
   - AI agent development for security automation
   - Wireless security assessment (labs)
-  - BSc thesis (starting): security of an ICS digital twin
+  - Secure transport design (SATCOM-SR)
+  - LoRa / Meshtastic mesh networking (1 node, developing)
+  - BSc thesis (in progress): Automation of Attacks on ICS and their Detection with a SIEM
 ```
 
 ---
@@ -272,12 +342,15 @@ Research:
 **Threat Intelligence Platform**
 - [x] Agent-10 Dark Web Monitor: Tor-routed crawler + IOC pipeline
 - [x] Agent-04 Master Orchestrator: routing across agents
-- [ ] Evidence-integrity module: SHA-256, RFC 3161 timestamps, chain-of-custody log
-- [ ] MITRE ATT&CK auto-mapping for Dark Web Monitor findings
+- [x] Evidence-integrity module: SHA-256, RFC 3161 timestamps, chain-of-custody log
+- [x] MITRE ATT&CK auto-mapping for Dark Web Monitor findings
+- [ ] Evidence module aligned with ISO/IEC 27037
 
 **Security Research**
-- [ ] BSc thesis: security of an ICS (industrial control system) digital twin
+- [x] CRYSTALS-Kyber teaching platform built and deployed
+- [ ] BSc thesis: Automation of Attacks on Industrial Control Systems (ICS) and their Detection with a SIEM
 - [ ] Complete and publish the CRYSTALS-Kyber manuscript
+- [ ] Off-Grid Mesh: first multi-hop measurement, then the PQC-over-LoRa paper
 - [ ] First responsible disclosure via HackerOne/Bugcrowd
 - [ ] Dark web telemetry analysis methodology writeup
 
