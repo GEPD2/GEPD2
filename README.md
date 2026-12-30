@@ -214,7 +214,8 @@ Credential Exposure Ops     : breach database monitoring and hash analysis
 ```
 [ DEPLOYED ]     CRYSTALS-Kyber: Bridging Theory and Practice in PQ Key Encapsulation
                  Dependency-free C implementation checked against FIPS 203 vectors
-                 and notebooks. Manuscript, in preparation
+                 and notebooks. Presented at IUSCI 2026 (Ionian University, May 2026);
+                 manuscript in preparation
                  Teaching platform built and deployed: 7 levels incl. an ESP32 lab,
                  server-side answers, WAF + CSP + host firewall, HTTPS only
 
@@ -354,7 +355,10 @@ Research:
 - [ ] First responsible disclosure via HackerOne/Bugcrowd
 - [ ] Dark web telemetry analysis methodology writeup
 
-**Future Certifications**
+**Certifications**
+- [x] Basel Institute on Governance: Open-source Intelligence (OSINT), eLearning certificate (2026)
+- [x] Basel Institute on Governance: Data Cleaning and Harvesting, eLearning certificate (2026)
+- [ ] Basel Institute on Governance: Visualise Cases and Flows of Money (in progress)
 - [ ] PNPT, TCM Security (Practical Network Penetration Tester)
 - [ ] CompTIA CySA+ (Cybersecurity Analyst)
 - [ ] OSCP (Offensive Security Certified Professional)
@@ -362,7 +366,7 @@ Research:
 
 **Competition & Community**
 - [ ] Hellenic University Hack 2026
-- [ ] Security conference attendance & research presentation
+- [x] Research presentation: CRYSTALS-Kyber case study, 2nd Ionian University Student Conference in Informatics (IUSCI 2026)
 - [ ] Technical writeups for CTF solutions & vulnerability research
 
 ---
