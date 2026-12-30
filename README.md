@@ -358,7 +358,8 @@ Research:
 **Certifications**
 - [x] Basel Institute on Governance: Open-source Intelligence (OSINT), eLearning certificate (2026)
 - [x] Basel Institute on Governance: Data Cleaning and Harvesting, eLearning certificate (2026)
-- [ ] Basel Institute on Governance: Visualise Cases and Flows of Money (in progress)
+- [x] Basel Institute on Governance: Visualise Cases and Flows of Money, eLearning certificate (2026)
+- [ ] Basel Institute on Governance: Financial Analysis using Excel (in progress)
 - [ ] PNPT, TCM Security (Practical Network Penetration Tester)
 - [ ] CompTIA CySA+ (Cybersecurity Analyst)
 - [ ] OSCP (Offensive Security Certified Professional)
